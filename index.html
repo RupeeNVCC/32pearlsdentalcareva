@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character encoding and responsive viewport -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>32 Pearls Dental Care</title>
+
+  <!-- Phosphor Icons — used throughout for UI icons. I will be keeping the phosphor icons and using them for the rest of the webpages. It is an easier way than the way that AI helped with making my icons for my cards. -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- Link to external stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- =============================================
+       HEADER & NAVIGATION
+       Fixed at top; stays visible while scrolling
+  ============================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <!-- Logo / Practice Name -->
+      <a href="index.html" class="logo">
+        <img
+          src="images/32PearlsLogo_Transparent.png"
+          alt="32 Pearls Dental Care logo"
+          class="logo-img"
+        />
+      </a>
+
+      <!-- Hamburger toggle — visible on mobile only (CSS controls display) -->
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Primary navigation with five required links -->
+      <nav class="primary-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="team.html" class="nav-link">Meet the Team</a></li>
+          <li><a href="about.html" class="nav-link">About the Office</a></li>
+          <li><a href="forms.html" class="nav-link">Patient Forms</a></li>
+          <li><a href="schedule.html" class="nav-link cta-nav"><i class="ph-fill ph-calendar-check" aria-hidden="true"></i> Book an Appointment</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- =============================================
+       MAIN CONTENT
+  ============================================== -->
+  <main>
+
+    <!-- -------------------------------------------
+         HERO SECTION
+         Full-viewport video background with dark
+         overlay for contrast and centered text.
+    ------------------------------------------- -->
+    <section class="hero" aria-label="Welcome to 32 Pearls Dental Care">
+
+      <!-- Background video — place 32_Pearls_Hero_Video.mp4 in the videos/ folder -->
+      <video
+        class="hero-video"
+        src="videos/32 Pearls Hero Video.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        aria-hidden="true"
+      ></video>
+
+      <!-- Dark gradient overlay for text contrast -->
+      <div class="hero-overlay"></div>
+
+      <!-- Centered hero text content -->
+      <div class="hero-content">
+        <p class="hero-eyebrow">Welcome to</p>
+        <h1 class="hero-title">32 Pearls<br><em>Dental Care</em></h1>
+        <p class="hero-subtitle">Where comfort meets exceptional care.</p>
+
+        <!-- Two call to action buttons -->
+        <div class="hero-actions">
+          <a href="schedule.html" class="btn btn-primary"><i class="ph-fill ph-calendar-check" aria-hidden="true"></i> Book an Appointment</a>
+          <a href="about.html" class="btn btn-ghost"><i class="ph ph-compass" aria-hidden="true"></i> Tour the Office</a>
+        </div>
+      </div>
+
+      <!-- Decorative wave shape at the bottom of the hero -->
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+        </svg>
+      </div>
+
+    </section>
+
+    <!-- -------------------------------------------
+         TAGLINE STRIP
+         A short centered statement — spa tone, calm
+    ------------------------------------------- -->
+    <section class="tagline-strip">
+      <div class="container">
+        <p class="tagline">Your smile is our masterpiece — crafted with <span class="accent">precision</span>, delivered with <span class="accent">warmth</span>.</p>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------
+         TRUST STRIP
+         Three quick reasons to choose us, icon-led
+    ------------------------------------------- -->
+    <section class="trust-strip" aria-label="Why choose 32 Pearls">
+      <div class="container trust-grid">
+
+        <div class="trust-item">
+          <i class="ph-duotone ph-tooth trust-icon" aria-hidden="true"></i>
+          <h3 class="trust-title">Gentle, Modern Dentistry</h3>
+          <p class="trust-text">Calming, spa-inspired care for every patient — kids to grandparents.</p>
+        </div>
+
+        <span class="trust-divider" aria-hidden="true"></span>
+
+        <div class="trust-item">
+          <i class="ph-duotone ph-sparkle trust-icon" aria-hidden="true"></i>
+          <h3 class="trust-title">Advanced Technology</h3>
+          <p class="trust-text">Digital imaging, iTero scanners, and CBCT — accurate, comfortable, fast.</p>
+        </div>
+
+        <span class="trust-divider" aria-hidden="true"></span>
+
+        <div class="trust-item">
+          <i class="ph-duotone ph-heart trust-icon" aria-hidden="true"></i>
+          <h3 class="trust-title">Patients First, Always</h3>
+          <p class="trust-text">Honest answers, transparent pricing, and the time to really listen.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- -------------------------------------------
+         SERVICE CARDS SECTION
+         Three service cards linking to inner pages
+    ------------------------------------------- -->
+    <section class="cards-section" aria-label="Our Services">
+      <div class="container">
+
+        <!-- Section label above the cards -->
+        <p class="section-label">Ready for your treatment?</p>
+
+        <!-- Card grid — flexbox on desktop, stacked on mobile -->
+        <div class="card-grid">
+
+          <!-- Card 1: Meet the Team -->
+          <article class="card">
+            <div class="card-icon card-icon--teal" aria-hidden="true">
+              <!--Phosphor icons that Dr. G created -->
+              <i class="ph-duotone ph-users-three"></i>
+            </div>
+            <h2 class="card-title">Meet the Team</h2>
+            <p class="card-text">Compassionate professionals dedicated to your comfort and care.</p>
+            <a href="team.html" class="card-link">Our Staff <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <!-- Card 2: About the Office -->
+          <article class="card card--featured">
+            <div class="card-icon card-icon--light" aria-hidden="true">
+              <!--Phosphor icons that Dr. G created -->
+              <i class="ph-duotone ph-buildings"></i>
+            </div>
+            <h2 class="card-title">About the Office</h2>
+            <p class="card-text">A spa-like environment with cutting-edge dental technology.</p>
+            <a href="about.html" class="card-link card-link--light">Explore <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <!-- Card 3: Patient Forms -->
+          <article class="card">
+            <div class="card-icon card-icon--bronze" aria-hidden="true">
+              <i class="ph-duotone ph-clipboard-text"></i>
+            </div>
+            <h2 class="card-title">Patient Forms</h2>
+            <p class="card-text">Complete your paperwork online — before you even arrive.</p>
+            <a href="forms.html" class="card-link">Get Started <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+        </div> <!-- /card-grid -->
+      </div>
+    </section>
+
+    <!-- -------------------------------------------
+         APPOINTMENT BANNER
+         Full-width teal band encouraging booking with a contrasting bronze color to make the "Book an Appointment Now" link.
+    ------------------------------------------- -->
+    <section class="appt-banner" aria-label="Schedule an appointment">
+      <div class="container appt-inner">
+        <div class="appt-text">
+          <p class="appt-label">Ready to visit us?</p>
+          <h2 class="appt-heading"><i>Hours of Operation</i><br>Monday-Thursday 8AM - 4PM <br>Fridays 8AM - 2PM </h2>
+        </div>
+        <a href="schedule.html" class="btn btn-bronze"><i class="ph-fill ph-calendar-check" aria-hidden="true"></i> Book an Appointment Now</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =============================================
+       FOOTER
+       Full-width; three columns on desktop
+  ============================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+
+      <!-- Column 1: Brand -->
+      <div class="footer-brand">
+        <!-- NEW — smaller white friendly version in footer -->
+        <img
+          src="images/32PearlsLogo_Transparent.png"
+          alt="32 Pearls Dental Care"
+          class="footer-logo-img"
+        />
+        <p class="footer-tagline">Comfort. Precision. Care.</p>
+      </div>
+
+      <!-- Column 2: Quick links -->
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="team.html">Meet the Team</a></li>
+          <li><a href="about.html">About the Office</a></li>
+          <li><a href="schedule.html">Book an Appointment</a></li>
+          <li><a href="forms.html">Patient Forms</a></li>
+        </ul>
+      </nav>
+
+      <!-- Column 3: Contact info -->
+      <div class="footer-contact">
+        <p><i class="ph-fill ph-map-pin" aria-hidden="true"></i> Stafford, Virginia</p>
+        <p><a href="tel:+15406592000" class="footer-contact-link"><i class="ph-fill ph-phone" aria-hidden="true"></i> (540)-659-2000</a></p>
+        <p><a href="mailto:32PearlsDentalCareVa@gmail.com" class="footer-contact-link"><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i> 32PearlsDentalCareVa@gmail.com</a></p>
+        <div class="footer-socials" aria-label="Social links">
+          <a href="#" aria-label="Facebook" class="footer-social"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Instagram" class="footer-social"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Google reviews" class="footer-social"><i class="ph-fill ph-google-logo" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom copyright bar, I will replace my name with Dr. Kaur's name for the live website. -->
+    <div class="footer-bottom">
+      <p>&copy; 2026 Paramvir Tiwana 32 Pearls Dental Care. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared mobile-nav toggle, Link to javascript. -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>

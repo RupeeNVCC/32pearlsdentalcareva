@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About the Office — 32 Pearls Dental Care</title>
+
+  <!-- Phosphor Icons — used throughout for UI icons, Dr. G's Phosphor icon link -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- External stylesheet — same as index.html -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+
+
+<body>
+
+  <!-- =============================================
+       HEADER & NAVIGATION
+       Matches index.html exactly
+  ============================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="index.html" class="logo">
+        <img
+          src="images/32PearlsLogo_Transparent.png"
+          alt="32 Pearls Dental Care logo"
+          class="logo-img"
+        />
+      </a>
+
+      <!-- Hamburger toggle — visible on mobile only, FIXED -->
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="team.html" class="nav-link">Meet the Team</a></li>
+          <li><a href="about.html" class="nav-link active">About the Office</a></li>
+          <li><a href="forms.html" class="nav-link">Patient Forms</a></li>
+          <li><a href="schedule.html" class="nav-link cta-nav"><i class="ph-fill ph-calendar-check" aria-hidden="true"></i> Book an Appointment</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- =============================================
+       MAIN CONTENT OF ABOUT OFFICE PAGE
+  ============================================== -->
+  <main>
+
+    <!-- -------------------------------------------
+         HERO — About the Office
+    ------------------------------------------- -->
+    <section class="about-hero" aria-label="About the Office at 32 Pearls Dental Care">
+
+      <div class="about-hero-content">
+        <p class="about-hero-eyebrow">32 Pearls Dental Care</p>
+        <h1 class="about-hero-title">About the <em>Office</em></h1>
+        <p class="about-hero-sub">
+          Explore the procedures we offer and the advanced technology that powers every visit —
+          Every detail is designed to ensure your visit is comfortable, efficient, and genuinely personal.
+        </p>
+        <div class="hero-actions">
+          <a href="schedule.html" class="btn btn-primary"><i class="ph-fill ph-calendar-check" aria-hidden="true"></i> Book an Appointment</a>
+          <a href="mailto:32PearlsDentalCareVa@gmail.com" class="btn btn-ghost"><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i> Contact Us</a>
+        </div>
+      </div>
+
+      <!-- Claude helped create the wave effect on the hero -->
+      <div class="about-hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+        </svg>
+      </div>
+
+    </section>
+
+
+    <!-- -------------------------------------------
+         PROCEDURES CARDS SECTION
+         Filterable grid — search by name or pick a category chip
+    ------------------------------------------- -->
+    <section class="procedures-section" aria-labelledby="procedures-heading">
+      <div class="container">
+
+        <h2 class="section-eyebrow" id="procedures-heading">What We Offer</h2>
+        <p class="section-intro section-intro--center">
+          From routine cleanings to full-mouth restorations — all under one roof, performed with care and precision.
+        </p>
+
+        <!-- Filter & search bar, I would have never thought about something like this. It makes the overwhelming amount of information manageable. I need to learn how this was done. seems very interesting.  -->
+        <div class="service-filter" role="search">
+          <div class="service-search-wrap">
+            <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+            <input
+              type="search"
+              class="service-search"
+              id="service-search"
+              placeholder="Search for a service…"
+              aria-label="Search services"
+            />
+          </div>
+
+          <!-- This is an interesting way of using phosphor icons-->
+          <div class="filter-chips" role="tablist" aria-label="Filter by category">
+            <button class="filter-chip active" data-filter="all" type="button">All</button>
+            <button class="filter-chip" data-filter="preventative" type="button"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i> Preventative</button>
+            <button class="filter-chip" data-filter="diagnostic" type="button"><i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i> Diagnostic</button>
+            <button class="filter-chip" data-filter="restorative" type="button"><i class="ph-duotone ph-wrench" aria-hidden="true"></i> Restorative</button>
+            <button class="filter-chip" data-filter="invisalign" type="button"><i class="ph-duotone ph-smiley" aria-hidden="true"></i> Invisalign</button>
+            <button class="filter-chip" data-filter="cosmetic" type="button"><i class="ph-duotone ph-sparkle" aria-hidden="true"></i> Cosmetic</button>
+            <button class="filter-chip" data-filter="crowns-bridges" type="button"><i class="ph-duotone ph-crown-simple" aria-hidden="true"></i> Crowns &amp; Bridges</button>
+            <button class="filter-chip" data-filter="extractions" type="button"><i class="ph-duotone ph-tooth" aria-hidden="true"></i> Extractions</button>
+            <button class="filter-chip" data-filter="endodontics" type="button"><i class="ph-duotone ph-first-aid" aria-hidden="true"></i> Endodontics</button>
+            <button class="filter-chip" data-filter="whitening" type="button"><i class="ph-duotone ph-sun" aria-hidden="true"></i> Whitening</button>
+            <button class="filter-chip" data-filter="additional" type="button"><i class="ph-duotone ph-plus-circle" aria-hidden="true"></i> Additional</button>
+          </div>
+        </div>
+
+        <!-- Sectioned card grid — each category is its own block with a label.
+             JS hides whole sections when they have no matching cards. -->
+        <div id="proc-grid">
+
+          <!-- PREVENTATIVE -->
+          <section class="procedure-category" data-category="preventative">
+            <h3 class="category-label"><i class="ph-duotone ph-shield-check" aria-hidden="true"></i> Preventative</h3>
+            <div class="proc-grid">
+
+              <article class="proc-card" data-category="preventative" data-name="Pit & Fissure Sealants protective coating molars decay">
+                <span class="proc-card-tag">Preventative</span>
+                <img src="images/Pit_Fissure.png" alt="Dentist applying pit and fissure sealants to a patient's teeth" />
+                <p class="proc-card-name">Pit &amp; Fissure Sealants</p>
+                <p class="proc-card-sub">A protective coating applied to Molars to prevent decay in hard to reach grooves.</p>
+              </article>
+
+              <article class="proc-card" data-category="preventative" data-name="Fluoride Treatments enamel cavities">
+                <span class="proc-card-tag">Preventative</span>
+                <img src="images/Flouride.png" alt="Fluoride treatment being applied during a dental visit" />
+                <p class="proc-card-name">Fluoride Treatments</p>
+                <p class="proc-card-sub">Strengthens enamel and helps prevent cavities in patients of all ages.</p>
+              </article>
+
+              <article class="proc-card" data-category="preventative" data-name="Periodic Checkups exams cleanings">
+                <span class="proc-card-tag">Preventative</span>
+                <img src="images/Waiting_Room.JPG" alt="The waiting room of the Office" />
+                <p class="proc-card-name">Periodic Checkups</p>
+                <p class="proc-card-sub">Routine exams and professional cleanings to keep your smile healthy year-round.</p>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- DIAGNOSTIC -->
+          <section class="procedure-category" data-category="diagnostic">
+            <h3 class="category-label"><i class="ph-duotone ph-magnifying-glass" aria-hidden="true"></i> Diagnostic</h3>
+            <div class="proc-grid">
+
+              <article class="proc-card" data-category="diagnostic" data-name="X-Rays radiographs digital">
+                <span class="proc-card-tag">Diagnostic</span>
+                <img src="images/Xray_1.JPG" alt="Dental X-ray machine at the office" />
+                <p class="proc-card-name">X-Rays</p>
+                <p class="proc-card-sub">Digital radiographs that reveal hidden decay, bone loss, and structural concerns.</p>
+              </article>
+
+              <article class="proc-card" data-category="diagnostic" data-name="CBCT cone beam 3D imaging">
+                <span class="proc-card-tag">Diagnostic</span>
+                <img src="images/Pano_2.JPG" alt="CBCT (Cone Beam CT) scanner used in advanced dental diagnostics" />
+                <p class="proc-card-name">CBCT</p>
+                <p class="proc-card-sub">3D cone beam imaging for precision diagnosis of complex cases — in-house.</p>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- RESTORATIVE -->
+          <section class="procedure-category" data-category="restorative">
+            <h3 class="category-label"><i class="ph-duotone ph-wrench" aria-hidden="true"></i> Restorative</h3>
+            <div class="proc-grid">
+
+              <article class="proc-card" data-category="restorative" data-name="Tooth-Colored Fillings composite resin">
+                <span class="proc-card-tag">Restorative</span>
+                <img src="images/Colored_Fillings.png" alt="Tooth-colored composite filling being placed by a dentist" />
+                <p class="proc-card-name">Tooth-Colored Fillings</p>
+                <p class="proc-card-sub">Natural looking composite resin that blends seamlessly with your smile.</p>
+              </article>
+
+              <article class="proc-card" data-category="restorative" data-name="Inlays restoration cusps">
+                <span class="proc-card-tag">Restorative</span>
+                <img src="images/Inlays.png" alt="Dental inlay restoration placed in a back molar" />
+                <p class="proc-card-name">Inlays</p>
+                <p class="proc-card-sub">Custom-crafted restorations that fit within the cusps of a damaged tooth.</p>
+              </article>
+
+              <article class="proc-card" data-category="restorative" data-name="Onlays restoration cusps filling">
+                <span class="proc-card-tag">Restorative</span>
+                <img src="images/Onlay.png" alt="Dental onlay restoration covering the top surface of a tooth" />
+                <p class="proc-card-name">Onlays</p>
+                <p class="proc-card-sub">Larger restorations covering one or more cusps — stronger than a standard filling.</p>
+              </article>
+
+              <article class="proc-card" data-category="restorative" data-name="Implant Crowns titanium implant post">
+                <span class="proc-card-tag">Restorative</span>
+                <img src="images/implant_crown.png" alt="Implant crown being placed over a dental implant" />
+                <p class="proc-card-name">Implant Crowns</p>
+                <p class="proc-card-sub">Beautiful, permanent restorations anchored to a titanium implant post.</p>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- INVISALIGN -->
+          <section class="procedure-category" data-category="invisalign">
+            <h3 class="category-label"><i class="ph-duotone ph-smiley" aria-hidden="true"></i> Invisalign</h3>
+            <div class="proc-grid">
+
+              <article class="proc-card" data-category="invisalign" data-name="Clear Aligners Invisalign straighten teeth">
+                <span class="proc-card-tag">Invisalign</span>
+                <img src="images/Clear_Aligners.jpg" alt="Clear Invisalign aligner tray held in front of a smile" />
+                <p class="proc-card-name">Clear Aligners</p>
+                <p class="proc-card-sub">Virtually invisible aligners that straighten teeth discreetly and comfortably.</p>
+              </article>
+
+              <article class="proc-card" data-category="invisalign" data-name="Vivera Retainers Invisalign retainer">
+                <span class="proc-card-tag">Invisalign</span>
+                <img src="images/Vivera.png" alt="Vivera retainer used for maintaining Invisalign results" />
+                <p class="proc-card-name">Vivera Retainers</p>
+                <p class="proc-card-sub">Invisalign's premium retainers to keep your new smile looking perfect.</p>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- COSMETIC -->
+          <section class="procedure-category" data-category="cosmetic">
+            <h3 class="category-label"><i class="ph-duotone ph-sparkle" aria-hidden="true"></i> Cosmetic &amp; Smile Design</h3>
+            <div class="proc-grid">
+
+              <article class="proc-card proc-card--featured" data-category="cosmetic" data-name="Veneers porcelain shells smile">
+                <span class="proc-card-tag">Cosmetic</span>
+                <img src="images/Veneers.png" alt="Porcelain veneers Before and After" />
+                <p class="proc-card-name">Veneers</p>
+                <p class="proc-card-sub">Ultra-thin porcelain shells that transform the shape, shade, and look of your smile.</p>
+              </article>
+
+              <article class="proc-card proc-card--featured" data-category="cosmetic" data-name="Full Mouth Rehabilitations smile design">
+                <span class="proc-card-tag">Cosmetic</span>
+                <img src="https://images.unsplash.com/photo-1588776814546-daab30f310ce?w=400&q=80" alt="Before and after full mouth rehabilitation treatment results" />
+                <p class="proc-card-name">Full Mouth Rehabilitations</p>
+                <p class="proc-card-sub">A comprehensive plan restoring function, health, and beauty to the entire mouth.</p>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- CROWNS & BRIDGES -->
+          <section class="procedure-category" data-category="crowns-bridges">
+            <h3 class="category-label"><i class="ph-duotone ph-crown-simple" aria-hidden="true"></i> Crowns &amp; Bridges</h3>
+            <div class="proc-grid">
+
+              <article class="proc-card" data-category="crowns-bridges" data-name="Crowns Bridges cap restoration">
+                <span class="proc-card-tag">Crowns &amp; Bridges</span>
+                <img src="images/Crowns_Bridges.png" alt="Dental crown being placed to restore a damaged tooth" />
+                <p class="proc-card-name">Crowns &amp; Bridges</p>
+                <p class="proc-card-sub">Cap and bridge solutions that restore strength and appearance to damaged or missing teeth.</p>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- EXTRACTIONS -->
+          <section class="procedure-category" data-category="extractions">
+            <h3 class="category-label"><i class="ph-duotone ph-tooth" aria-hidden="true"></i> Extractions &amp; Implants</h3>
+            <div class="proc-grid">
+
+              <article class="proc-card" data-category="extractions" data-name="Simple Surgical Extractions tooth removal">
+                <span class="proc-card-tag">Extractions</span>
+                <img src="images/Extraction_Implant.png" alt="An image of an extraction and an implant" />
+                <p class="proc-card-name">Simple &amp; Surgical Extractions</p>
+                <p class="proc-card-sub">Safe, gentle removal of teeth that cannot be saved — with your comfort as our priority.</p>
+              </article>
+
+              <article class="proc-card" data-category="extractions" data-name="3rd Molar Extractions wisdom teeth">
+                <span class="proc-card-tag">Extractions</span>
+                <img src="images/3rdMolardExtraction.jpg" alt="A picture of a hurting Wisdom Tooth" />
+                <p class="proc-card-name">3rd Molar Extractions</p>
+                <p class="proc-card-sub">Expert wisdom tooth removal — from simple eruptions to complex impactions.</p>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- ENDODONTICS -->
+          <section class="procedure-category" data-category="endodontics">
+            <h3 class="category-label"><i class="ph-duotone ph-first-aid" aria-hidden="true"></i> Endodontics</h3>
+            <div class="proc-grid">
+
+              <article class="proc-card" data-category="endodontics" data-name="Root Canals endodontics infected tooth">
+                <span class="proc-card-tag">Endodontics</span>
+                <img src="images/Root_Canal.png" alt="Root canal treatment being performed to save an infected tooth" />
+                <p class="proc-card-name">Root Canals</p>
+                <p class="proc-card-sub">Painless, precise therapy that saves infected teeth and relieves severe discomfort.</p>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- WHITENING -->
+          <section class="procedure-category" data-category="whitening">
+            <h3 class="category-label"><i class="ph-duotone ph-sun" aria-hidden="true"></i> Teeth Whitening</h3>
+            <div class="proc-grid">
+
+              <article class="proc-card" data-category="whitening" data-name="In-Office Whitening teeth professional">
+                <span class="proc-card-tag">Whitening</span>
+                <img src="images/Teeth_Whitening.png" alt="In-office professional teeth whitening treatment under a light" />
+                <p class="proc-card-name">In-Office Whitening</p>
+                <p class="proc-card-sub">Professional-strength treatment for dramatic, lasting results in a single visit.</p>
+              </article>
+
+              <article class="proc-card" data-category="whitening" data-name="At-Home Whitening trays gel">
+                <span class="proc-card-tag">Whitening</span>
+                <img src="images/Whitening_at_home.png" alt="At-home whitening tray kit provided by 32 Pearls Dental Care" />
+                <p class="proc-card-name">At-Home Whitening</p>
+                <p class="proc-card-sub">Custom-fitted trays and professional-grade gel for whitening on your schedule.</p>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- ADDITIONAL -->
+          <section class="procedure-category" data-category="additional">
+            <h3 class="category-label"><i class="ph-duotone ph-plus-circle" aria-hidden="true"></i> Additional Services</h3>
+            <div class="proc-grid">
+
+              <article class="proc-card" data-category="additional" data-name="Same Day Emergency Treatments dental emergency">
+                <span class="proc-card-tag">Additional</span>
+                <img src="images/Emergency.png" alt="Dentist treating a dental emergency patient with same day care" />
+                <p class="proc-card-name">Same Day Emergency Treatments</p>
+                <p class="proc-card-sub">Prompt, compassionate care when you need us most — no long waits.</p>
+              </article>
+
+              <article class="proc-card" data-category="additional" data-name="Night Sports Occlusal Guards mouth guard grinding">
+                <span class="proc-card-tag">Additional</span>
+                <img src="images/Mouth_Guard.png" alt="Custom night guard and sports occlusal guard displayed together" />
+                <p class="proc-card-name">Night &amp; Sports Occlusal Guards</p>
+                <p class="proc-card-sub">Custom-fitted guards that protect teeth from grinding, clenching, and sports impacts.</p>
+              </article>
+
+              <article class="proc-card" data-category="additional" data-name="Oral Sleep Apnea Appliances breathing CPAP">
+                <span class="proc-card-tag">Additional</span>
+                <img src="images/Sleep_apnea.png" alt="Oral sleep apnea appliance worn to keep the airway open during sleep" />
+                <p class="proc-card-name">Oral Sleep Apnea Appliances</p>
+                <p class="proc-card-sub">A comfortable, non-CPAP alternative to help you breathe easier and sleep better.</p>
+              </article>
+
+            </div>
+          </section>
+
+        </div><!-- /proc-grid -->
+
+        <p class="service-empty" id="service-empty">No services match your search. Try a different term or category.</p>
+
+      </div><!-- /container -->
+    </section>
+
+    <!-- -------------------------------------------
+         EQUIPMENT / MACHINES SECTION
+    ------------------------------------------- -->
+    <section class="equipment-section" aria-labelledby="equip-heading">
+      <div class="container">
+
+        <h2 class="section-eyebrow">Our Technology</h2>
+        <p class="section-intro section-intro--center">
+          State-of-the-art tools that make every visit faster, more accurate, and more comfortable.
+        </p>
+
+        <div class="equip-grid">
+
+          <!-- Pano/CBCT -->
+          <article class="equip-card">
+            <img
+              src="images/Pano_CBCT.JPG"
+              alt="Panoramic and CBCT imaging machine used for full-mouth X-rays"
+            />
+            <p class="equip-name">Pano / CBCT Machine</p>
+            <p class="equip-desc">Captures panoramic and 3D cone beam images in one powerful unit for full-arch diagnostics.</p>
+          </article>
+
+          <!-- Swing Arm Monitors -->
+          <article class="equip-card">
+            <img
+              src="images/monitor_1.JPG"
+              alt="Swing arm monitors mounted in the dental operatory for patient entertainment"
+            />
+            <p class="equip-name">Swing Arm Monitors</p>
+            <p class="equip-desc">Ceiling- and arm-mounted screens for entertainment and patient education during treatment.</p>
+          </article>
+
+          <!-- Intra-Oral Cameras -->
+          <article class="equip-card">
+            <img
+              src="images/Intra_oral_camera.JPG"
+              alt="MouthWatch intra-oral camera used to show patients the inside of their mouth"
+            />
+            <p class="equip-name">MouthWatch Intra-Oral Cameras</p>
+            <p class="equip-desc">High-resolution cameras let you see exactly what the doctor sees — no guesswork.</p>
+          </article>
+
+          <!-- iTero 3D Scanner -->
+          <article class="equip-card">
+            <img
+              src="images/iTero.JPG"
+              alt="iTero 3D digital scanner used for precise dental impressions and Invisalign planning"
+            />
+            <p class="equip-name">iTero — 3D Scanner</p>
+            <p class="equip-desc">Digital impressions in minutes — no gooey molds. Essential for Invisalign and crown fabrication.</p>
+          </article>
+
+          <!-- Digital X-Rays -->
+          <article class="equip-card">
+            <img
+              src="images/Xrays_2.JPG"
+              alt="Digital X-ray sensor and imaging system for low-radiation dental radiographs"
+            />
+            <p class="equip-name">Digital X-Rays</p>
+            <p class="equip-desc">Up to 90% less radiation than traditional film — with instant, crystal-clear images on screen.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------
+         APPOINTMENT BANNER
+    ------------------------------------------- -->
+    <section class="appt-banner" aria-label="Schedule an appointment">
+      <div class="container appt-inner">
+        <div class="appt-text">
+          <p class="appt-label">Ready to visit us?</p>
+          <h2 class="appt-heading"><i>Hours of Operation</i><br>Monday-Thursday 8AM - 4PM <br>Fridays 8AM - 2PM </h2>
+        </div>
+        <a href="schedule.html" class="btn btn-bronze"><i class="ph-fill ph-calendar-check" aria-hidden="true"></i> Book an Appointment Now</a>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =============================================
+       FOOTER
+  ============================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+
+      <!-- Column 1: Brand -->
+      <div class="footer-brand">
+        <img
+          src="images/32PearlsLogo_Transparent.png"
+          alt="32 Pearls Dental Care"
+          class="footer-logo-img"
+        />
+        <p class="footer-tagline">Comfort. Precision. Care.</p>
+      </div>
+
+      <!-- Column 2: Quick links -->
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="team.html">Meet the Team</a></li>
+          <li><a href="about.html">About the Office</a></li>
+          <li><a href="schedule.html">Book an Appointment</a></li>
+          <li><a href="forms.html">Patient Forms</a></li>
+        </ul>
+      </nav>
+
+      <!-- Column 3: Contact info -->
+      <div class="footer-contact">
+        <p><i class="ph-fill ph-map-pin" aria-hidden="true"></i> Stafford, Virginia</p>
+        <p><a href="tel:+15406592000" class="footer-contact-link"><i class="ph-fill ph-phone" aria-hidden="true"></i> (540)-659-2000</a></p>
+        <p><a href="mailto:32PearlsDentalCareVa@gmail.com" class="footer-contact-link"><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i> 32PearlsDentalCareVa@gmail.com</a></p>
+        <div class="footer-socials" aria-label="Social links">
+          <a href="#" aria-label="Facebook" class="footer-social"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Instagram" class="footer-social"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Google reviews" class="footer-social"><i class="ph-fill ph-google-logo" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Paramvir Tiwana 32 Pearls Dental Care. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared mobile-nav toggle -->
+  <script src="js/main.js"></script>
+
+  <!-- Service filter & search (page-specific) I have to learn how to use Javascript on my webpages -->
+  <script>
+    (function () {
+      const search = document.getElementById('service-search');
+      const grid = document.getElementById('proc-grid');
+      const empty = document.getElementById('service-empty');
+      const chips = document.querySelectorAll('.filter-chip');
+      if (!grid) return;
+
+      const sections = Array.from(grid.querySelectorAll('.procedure-category'));
+      let activeFilter = 'all';
+      let activeQuery = '';
+
+      function applyFilter() {
+        let totalVisible = 0;
+
+        sections.forEach(section => {
+          const sectionCat = section.dataset.category || '';
+          const matchesCat = activeFilter === 'all' || sectionCat === activeFilter;
+          let sectionVisible = 0;
+
+          section.querySelectorAll('.proc-card').forEach(card => {
+            const name = (card.dataset.name || card.textContent).toLowerCase();
+            const matchesQuery = !activeQuery || name.includes(activeQuery);
+            const show = matchesCat && matchesQuery;
+            card.classList.toggle('is-hidden', !show);
+            if (show) sectionVisible++;
+          });
+
+          // Hide a whole section when none of its cards are visible
+          section.classList.toggle('is-hidden', sectionVisible === 0);
+          totalVisible += sectionVisible;
+        });
+
+        empty.classList.toggle('is-visible', totalVisible === 0);
+      }
+
+      search.addEventListener('input', e => {
+        activeQuery = e.target.value.trim().toLowerCase();
+        applyFilter();
+      });
+
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          activeFilter = chip.dataset.filter;
+          applyFilter();
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

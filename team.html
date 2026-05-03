@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meet the Team — 32 Pearls Dental Care</title>
+
+  <!-- Phosphor Icons — used throughout for UI icons, Dr. G's Phosphor icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- External stylesheet — shared across all pages -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Should I leave the Inline CSS as is or move the Inline into my External CSS? -->
+  <style>
+
+/* -----------------------------------------------
+   TEAM HERO — same pattern as about.html hero
+----------------------------------------------- */
+.team-hero {
+  position: relative;
+  padding-top: 160px;
+  padding-bottom: 5rem;
+  background: linear-gradient(135deg, #0d6b6e 0%, var(--teal) 60%, #3EBFC2cc 100%);
+  color: var(--white);
+  text-align: center;
+  overflow: hidden;
+}
+
+.team-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+.team-hero-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 0.75rem;
+}
+
+.team-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: bold;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.team-hero-title em {
+  font-weight: normal;
+  color: rgba(255,255,255,0.85);
+}
+
+.team-hero-sub {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.7;
+  max-width: 560px;
+  margin-inline: auto;
+  margin-bottom: 2rem;
+}
+
+.team-hero-wave {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  line-height: 0;
+  z-index: 2;
+}
+
+.team-hero-wave svg {
+  width: 100%;
+  height: 60px;
+}
+
+
+/* -----------------------------------------------
+   TEAM INTRO STRIP — collaborative tone
+----------------------------------------------- */
+.team-intro-strip {
+  background-color: var(--white);
+  padding: var(--space-md) 0;
+  text-align: center;
+}
+
+.team-intro-strip p {
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  color: var(--mid);
+  max-width: 720px;
+  margin-inline: auto;
+  line-height: 1.75;
+}
+
+.team-intro-strip .accent {
+  color: var(--bronze);
+  font-style: italic;
+}
+
+
+/* -----------------------------------------------
+   LEAD FEATURE — Dr. Kaur as a wide hero card
+   Image on the left, bio on the right (stacks on mobile)
+   The wide Hero Card makes sense because she is the Founder and Lead Dentist. She should be the most prominent because she is the captain. 
+----------------------------------------------- */
+.lead-feature {
+  background-color: var(--soft-bg);
+  padding: var(--space-lg) 0 var(--space-md);
+}
+
+.lead-feature-card {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 1.1fr;
+  gap: 0;
+  background: linear-gradient(160deg, var(--teal), var(--teal-dark));
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(62,191,194,0.22);
+}
+
+.lead-feature-image {
+  position: relative;
+  min-height: 460px;
+  background-color: rgba(0,0,0,0.08);
+}
+
+.lead-feature-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.lead-feature-body {
+  padding: 2.5rem 2.25rem;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lead-feature-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 0.75rem;
+}
+
+.lead-feature-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+
+.lead-feature-role {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 1.25rem;
+}
+
+.lead-feature-bio {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+}
+
+.lead-feature-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.lead-feature-actions .btn {
+  padding: 0.7rem 1.5rem;
+  font-size: 0.9rem;
+}
+
+
+/* -----------------------------------------------
+   TEAM GRID SECTION — smaller cards in a 4-up row
+   The cards look absolutely great for team cards. The layout looks cleaner and approachable on all platforms. The staff being separated from Dr. Kaur instead of everyone having giant portraits one after the other.  
+----------------------------------------------- */
+.team-section {
+  background-color: var(--soft-bg);
+  padding: var(--space-md) 0 var(--space-lg);
+}
+
+.team-section .container {
+  text-align: center;
+}
+
+.team-section-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.6rem;
+}
+
+.team-section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: var(--dark);
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+}
+
+.team-section-sub {
+  font-size: 1rem;
+  color: var(--mid);
+  max-width: 620px;
+  margin-inline: auto;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+
+/* Compact 4-up grid of staff cards */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Individual team card — compact */
+.team-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(62,191,194,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+}
+
+.team-card--teal {
+  background: linear-gradient(160deg, var(--teal), var(--teal-dark));
+}
+
+.team-card--bronze {
+  background: linear-gradient(160deg, var(--bronze), var(--bronze-dark));
+}
+
+/* Circular profile photo, centered at top of the card.
+   object-position favors the upper portion so heads stay in frame.
+   The circular frames are great for profile pictures. Something I have seen on social media websites.  */
+.team-card-img {
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 50%;
+  display: block;
+  margin: 1.5rem auto 0.5rem;
+  border: 4px solid rgba(255,255,255,0.4);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+}
+
+/* Text body — center-aligned now that photo is a centered circle */
+.team-card-body {
+  padding: 0.75rem 1rem 1.25rem;
+  text-align: center;
+}
+
+.team-card-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.15rem;
+  line-height: 1.3;
+}
+
+.team-card-role {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 0.65rem;
+}
+
+.team-card-bio {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.6;
+}
+
+.team-card-divider {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  margin: 0.7rem 0 0.7rem;
+}
+
+
+/* -----------------------------------------------
+   COLLABORATION STRIP — shared values icons
+----------------------------------------------- */
+.collab-strip {
+  background-color: var(--white);
+  padding: var(--space-md) 0;
+  border-top: 1px solid rgba(62,191,194,0.08);
+  border-bottom: 1px solid rgba(62,191,194,0.08);
+}
+
+.collab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.collab-item i {
+  font-size: 2.4rem;
+  color: var(--teal);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.collab-item:nth-child(2) i { color: var(--bronze); }
+.collab-item:nth-child(3) i { color: var(--teal-dark); }
+
+.collab-item h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 0.3rem;
+}
+
+.collab-item p {
+  font-size: 0.88rem;
+  color: var(--mid);
+  line-height: 1.6;
+  max-width: 28ch;
+  margin-inline: auto;
+}
+
+
+/* -----------------------------------------------
+   TEAM PAGE — RESPONSIVE OVERRIDES
+----------------------------------------------- */
+@media (max-width: 768px) {
+
+  .lead-feature-card {
+    grid-template-columns: 1fr;
+  }
+
+  .lead-feature-image {
+    min-height: 360px;
+  }
+
+  .lead-feature-body {
+    padding: 1.75rem 1.5rem 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .team-card-img {
+    width: 150px;
+    height: 150px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- =============================================
+       HEADER & NAVIGATION — matches all other pages
+  ============================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="index.html" class="logo">
+        <img
+          src="images/32PearlsLogo_Transparent.png"
+          alt="32 Pearls Dental Care logo"
+          class="logo-img"
+        />
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="team.html" class="nav-link active">Meet the Team</a></li>
+          <li><a href="about.html" class="nav-link">About the Office</a></li>
+          <li><a href="forms.html" class="nav-link">Patient Forms</a></li>
+          <li><a href="schedule.html" class="nav-link cta-nav"><i class="ph-fill ph-calendar-check" aria-hidden="true"></i> Book an Appointment</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- =============================================
+       MAIN CONTENT
+  ============================================== -->
+  <main>
+
+    <!-- -------------------------------------------
+         HERO — Meet the Team
+    ------------------------------------------- -->
+    <section class="team-hero" aria-label="Meet the Team at 32 Pearls Dental Care">
+
+      <div class="team-hero-content">
+        <p class="team-hero-eyebrow">32 Pearls Dental Care</p>
+        <h1 class="team-hero-title">Meet the <em>Team</em></h1>
+        <p class="team-hero-sub">
+          Five professionals — one shared mission. Together, we make every visit
+          feel comfortable, personal, and stress-free.
+        </p>
+        <div class="hero-actions">
+          <a href="schedule.html" class="btn btn-primary"><i class="ph-fill ph-calendar-check" aria-hidden="true"></i> Book an Appointment</a>
+          <a href="mailto:32PearlsDentalCareVa@gmail.com" class="btn btn-ghost"><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i> Contact Us</a>
+        </div>
+      </div>
+
+      <div class="team-hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+        </svg>
+      </div>
+
+    </section>
+
+
+    <!-- -------------------------------------------
+         INTRO STRIP — collaborative tone
+    ------------------------------------------- -->
+    <section class="team-intro-strip">
+      <div class="container">
+        <p>
+          At <strong>32 Pearls Dental Care</strong>, great smiles are the result of
+          <span class="accent">teamwork</span>. From your first hello at the front desk
+          to chairside care and follow-up, every member of our team plays a part in
+          making your visit easy and enjoyable.
+          Have a question before you arrive?
+          <a href="mailto:32PearlsDentalCareVa@gmail.com" class="inline-link">Email us</a> or
+          call <a href="tel:+15406592000" class="inline-link">(540) 659-2000</a> anytime.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------
+         LEAD FEATURE — Dr. Kaur (hero-style)
+    ------------------------------------------- -->
+    <section class="lead-feature" aria-labelledby="lead-name">
+      <div class="container">
+        <div class="lead-feature-card">
+
+          <div class="lead-feature-image">
+            <img
+              src="images/Dr.Kaur.jpg"
+              alt="Dr. Gagandeep Kaur, DDS — Founder and Lead Dentist at 32 Pearls Dental Care"
+            />
+          </div>
+
+          <div class="lead-feature-body">
+            <p class="lead-feature-eyebrow">Meet your lead dentist</p>
+            <h2 class="lead-feature-name" id="lead-name">Dr. Gagandeep Kaur</h2>
+            <p class="lead-feature-role">DDS &mdash; Founder &amp; Lead Dentist</p>
+            <p class="lead-feature-bio">
+              Dr. Kaur founded 32 Pearls Dental Care to bring a calmer, more personal
+              kind of dentistry to Stafford. She leads the team with a steady hand,
+              a gentle touch, and a deep commitment to continuing education — so every
+              patient receives the most advanced, evidence-based care available, in a
+              spa-like environment built around their comfort.
+            </p>
+            <div class="lead-feature-actions">
+              <a href="schedule.html" class="btn btn-primary"><i class="ph-fill ph-calendar-check" aria-hidden="true"></i> Book with Dr. Kaur</a>
+              <a href="about.html" class="btn btn-ghost"><i class="ph ph-compass" aria-hidden="true"></i> Tour the Office</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------
+         COLLABORATION STRIP — shared values
+         Phosphor icons are great for this strip. 
+    ------------------------------------------- -->
+    <section class="collab-strip" aria-label="How we work together">
+      <div class="container collab-grid">
+
+        <div class="collab-item">
+          <i class="ph-duotone ph-users-three" aria-hidden="true"></i>
+          <h3>One team, one goal</h3>
+          <p>Every role on our team works toward the same thing — a great visit for you.</p>
+        </div>
+
+        <div class="collab-item">
+          <i class="ph-duotone ph-handshake" aria-hidden="true"></i>
+          <h3>Coordinated care</h3>
+          <p>From front desk to chairside, everyone is on the same page about your treatment.</p>
+        </div>
+
+        <div class="collab-item">
+          <i class="ph-duotone ph-heart" aria-hidden="true"></i>
+          <h3>Patients first</h3>
+          <p>Honest answers, transparent pricing, and the time to really listen.</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- -------------------------------------------
+         TEAM CARDS GRID — the rest of the staff
+    ------------------------------------------- -->
+    <section class="team-section" aria-labelledby="team-heading">
+      <div class="container">
+
+        <p class="team-section-eyebrow">Our Staff</p>
+        <h2 class="team-section-heading" id="team-heading">Working Side by Side for You</h2>
+        <p class="team-section-sub">
+          The friendly faces who keep your visit running smoothly — from check-in
+          through chairside care.
+        </p>
+
+        <div class="team-grid">
+
+          <!-- Office Manager — TEAL -->
+          <article class="team-card team-card--teal">
+            <img
+              class="team-card-img"
+              src="images/Paramvir_Tiwana.jpg"
+              alt="Paramvir Tiwana (Rupi), Office Manager at 32 Pearls Dental Care"
+            />
+            <div class="team-card-body">
+              <p class="team-card-name">Paramvir Tiwana <em>(Rupi)</em></p>
+              <p class="team-card-role">Office Manager</p>
+              <hr class="team-card-divider" />
+              <p class="team-card-bio">
+                Keeps the office running smoothly — from scheduling to insurance
+                coordination to patient relations.
+              </p>
+            </div>
+          </article>
+
+          <!--I will be adding the rest of the staff's pictures once they are comfortable-->
+
+          <!-- Front Desk — BRONZE -->
+          <article class="team-card team-card--bronze">
+            <img
+              class="team-card-img"
+              src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80"
+              alt="Arlette Sheefer, Front Desk Coordinator at 32 Pearls Dental Care"
+            />
+            <div class="team-card-body">
+              <p class="team-card-name">Arlette Sheefer</p>
+              <p class="team-card-role">Front Desk Coordinator</p>
+              <hr class="team-card-divider" />
+              <p class="team-card-bio">
+                Often the first friendly face you'll see — handles check-ins,
+                appointments, and questions with warmth.
+              </p>
+            </div>
+          </article>
+
+          <!-- Dental Assistant — BRONZE -->
+          <article class="team-card team-card--bronze">
+            <img
+              class="team-card-img"
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&q=80"
+              alt="Justina, Dental Assistant at 32 Pearls Dental Care"
+            />
+            <div class="team-card-body">
+              <p class="team-card-name">Justina</p>
+              <p class="team-card-role">Dental Assistant</p>
+              <hr class="team-card-divider" />
+              <p class="team-card-bio">
+                Works alongside Dr. Kaur with a calm, attentive chairside manner that
+                puts patients at ease.
+              </p>
+            </div>
+          </article>
+
+          <!-- Dental Assistant — TEAL -->
+          <article class="team-card team-card--teal">
+            <img
+              class="team-card-img"
+              src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=500&q=80"
+              alt="Reiko, Dental Assistant at 32 Pearls Dental Care"
+            />
+            <div class="team-card-body">
+              <p class="team-card-name">Reiko</p>
+              <p class="team-card-role">Dental Assistant</p>
+              <hr class="team-card-divider" />
+              <p class="team-card-bio">
+                Brings precision and positivity to every appointment, keeping
+                patients informed and comfortable throughout.
+              </p>
+            </div>
+          </article>
+
+        </div><!-- /team-grid -->
+      </div>
+    </section>
+
+
+     <!-- -------------------------------------------
+         APPOINTMENT BANNER
+    ------------------------------------------- -->
+    <section class="appt-banner" aria-label="Schedule an appointment">
+      <div class="container appt-inner">
+        <div class="appt-text">
+          <p class="appt-label">Ready to visit us?</p>
+          <h2 class="appt-heading"><i>Hours of Operation</i><br>Monday-Thursday 8AM - 4PM <br>Fridays 8AM - 2PM </h2>
+        </div>
+        <a href="schedule.html" class="btn btn-bronze"><i class="ph-fill ph-calendar-check" aria-hidden="true"></i> Book an Appointment Now</a>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =============================================
+       FOOTER
+  ============================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+
+      <!-- Column 1: Brand -->
+      <div class="footer-brand">
+        <img
+          src="images/32PearlsLogo_Transparent.png"
+          alt="32 Pearls Dental Care"
+          class="footer-logo-img"
+        />
+        <p class="footer-tagline">Comfort. Precision. Care.</p>
+      </div>
+
+      <!-- Column 2: Quick links -->
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="team.html">Meet the Team</a></li>
+          <li><a href="about.html">About the Office</a></li>
+          <li><a href="schedule.html">Book an Appointment</a></li>
+          <li><a href="forms.html">Patient Forms</a></li>
+        </ul>
+      </nav>
+
+      <!-- Column 3: Contact info -->
+      <div class="footer-contact">
+        <p><i class="ph-fill ph-map-pin" aria-hidden="true"></i> Stafford, Virginia</p>
+        <p><a href="tel:+15406592000" class="footer-contact-link"><i class="ph-fill ph-phone" aria-hidden="true"></i> (540)-659-2000</a></p>
+        <p><a href="mailto:32PearlsDentalCareVa@gmail.com" class="footer-contact-link"><i class="ph-fill ph-envelope-simple" aria-hidden="true"></i> 32PearlsDentalCareVa@gmail.com</a></p>
+
+        <!--The Social media Phosphor icons are a must-->
+        <div class="footer-socials" aria-label="Social links">
+          <a href="#" aria-label="Facebook" class="footer-social"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Instagram" class="footer-social"><i class="ph-fill ph-instagram-logo" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Google reviews" class="footer-social"><i class="ph-fill ph-google-logo" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Paramvir Tiwana 32 Pearls Dental Care. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shared mobile-nav toggle, a link to Dr. G's Javascript -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>
